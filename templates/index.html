@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translation Risk Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card hero">
+            <p class="eyebrow">Translation Risk MVP</p>
+            <h1>AI Translation Risk Analyzer</h1>
+            <p class="subtitle">Upload a PDF and get a risk score, workflow recommendation, and review estimate for translation agencies.</p>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" class="upload-form">
+                <label for="document">Upload PDF document</label>
+                <input type="file" id="document" name="document" accept="application/pdf" required>
+                <button type="submit">Analyze Risk</button>
+            </form>
+        </section>
+
+        <section class="grid">
+            <div class="mini-card">
+                <h3>Low Risk</h3>
+                <p>Marketing, blogs, casual emails, internal content.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Medium Risk</h3>
+                <p>CVs, proposals, presentations, school documents.</p>
+            </div>
+            <div class="mini-card">
+                <h3>High Risk</h3>
+                <p>Legal, medical, financial, official, certified documents.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

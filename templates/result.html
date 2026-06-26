@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <a href="/" class="back">← Analyze another document</a>
+            <p class="eyebrow">Assessment Result</p>
+            <h1>{{ result.risk_category }} Risk</h1>
+            <div class="score">Risk Score: {{ result.risk_score }}/10</div>
+
+            <div class="result-block">
+                <h2>Document Type</h2>
+                <p>{{ result.document_type }}</p>
+            </div>
+
+            <div class="result-block">
+                <h2>Recommended Workflow</h2>
+                <p>{{ result.recommended_workflow }}</p>
+            </div>
+
+            <div class="result-block">
+                <h2>Estimated Review Time</h2>
+                <p>{{ result.estimated_review_time }}</p>
+            </div>
+
+            <div class="result-block">
+                <h2>Key Reasons</h2>
+                <ul>
+                    {% for reason in result.key_reasons %}
+                    <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="result-block explanation">
+                <h2>Client Explanation</h2>
+                <p>{{ result.client_explanation }}</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
